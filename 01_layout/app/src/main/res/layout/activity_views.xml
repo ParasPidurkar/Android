@@ -1,0 +1,356 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    THE SAME IDEAS AS THE COMPOSE TABS, BUILT WITH CLASSIC XML VIEWS
+
+    Every tag below is a View. A tag that contains other tags is a ViewGroup (a layout).
+    The whole file is one tree:
+
+    ScrollView                         makes the page scroll (can hold only ONE child)
+    └── LinearLayout (vertical)        stacks the 6 sections top to bottom
+        ├── 1. LinearLayout vertical       = Compose Column
+        ├── 2. LinearLayout horizontal     = Compose Row, with layout_weight
+        ├── 3. FrameLayout                 = Compose Box (badge on an avatar)
+        ├── 4. RelativeLayout              place views relative to each other
+        ├── 5. ConstraintLayout            the agent card, same as AgentCard() in Compose
+        └── 6. EditText + Button + TextView, wired up in ViewsActivity.kt
+
+    Every view MUST set layout_width and layout_height:
+        wrap_content = as big as my content       (Compose: the default)
+        match_parent = as big as my parent        (Compose: fillMaxWidth / fillMaxHeight)
+        48dp         = exact size                 (Compose: size(48.dp))
+        0dp          = "let the parent decide": used with layout_weight and ConstraintLayout
+
+    Attributes starting with layout_ are read by the PARENT (where and how big to put me).
+    The others are read by the view itself (text, colour, padding ...).
+-->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ink"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- ============================================================ 1. vertical LinearLayout -->
+
+        <TextView
+            style="@style/SectionTitle"
+            android:layout_marginTop="0dp"
+            android:text="1. LinearLayout, vertical" />
+
+        <TextView
+            style="@style/SectionNote"
+            android:text="Children go top to bottom. gravity=center_horizontal centres ALL children (Compose: horizontalAlignment). One child overrides it with layout_gravity=end." />
+
+        <LinearLayout
+            style="@style/Frame"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/Tile"
+                android:backgroundTint="@color/red"
+                android:text="Jett" />
+
+            <TextView
+                style="@style/Tile"
+                android:layout_marginTop="8dp"
+                android:backgroundTint="@color/teal"
+                android:text="Sova" />
+
+            <!-- layout_gravity: where THIS child goes inside its parent -->
+            <TextView
+                style="@style/Tile"
+                android:layout_gravity="end"
+                android:layout_marginTop="8dp"
+                android:backgroundTint="@color/gold"
+                android:text="Sage (layout_gravity=end)" />
+        </LinearLayout>
+
+        <!-- ============================================================ 2. horizontal LinearLayout + weight -->
+
+        <TextView
+            style="@style/SectionTitle"
+            android:text="2. LinearLayout, horizontal + layout_weight" />
+
+        <TextView
+            style="@style/SectionNote"
+            android:text="width=0dp + layout_weight 1 : 2 : 1. The leftover width is shared by weight (Compose: Modifier.weight)." />
+
+        <LinearLayout
+            style="@style/Frame"
+            android:orientation="horizontal">
+
+            <TextView
+                style="@style/Tile"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:backgroundTint="@color/red"
+                android:text="1" />
+
+            <TextView
+                style="@style/Tile"
+                android:layout_width="0dp"
+                android:layout_marginHorizontal="6dp"
+                android:layout_weight="2"
+                android:backgroundTint="@color/teal"
+                android:text="2" />
+
+            <TextView
+                style="@style/Tile"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:backgroundTint="@color/gold"
+                android:text="1" />
+        </LinearLayout>
+
+        <!-- ============================================================ 3. FrameLayout -->
+
+        <TextView
+            style="@style/SectionTitle"
+            android:text="3. FrameLayout" />
+
+        <TextView
+            style="@style/SectionNote"
+            android:text="Children are stacked on top of each other, the last one on top. layout_gravity=top|end puts the badge in the corner (Compose: Box + align)." />
+
+        <FrameLayout style="@style/Frame">
+
+            <FrameLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content">
+
+                <TextView
+                    style="@style/Avatar"
+                    android:layout_width="64dp"
+                    android:layout_height="64dp"
+                    android:backgroundTint="@color/teal"
+                    android:text="S"
+                    android:textSize="28sp" />
+
+                <TextView
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:layout_gravity="top|end"
+                    android:background="@drawable/bg_circle"
+                    android:backgroundTint="@color/red"
+                    android:gravity="center"
+                    android:text="3"
+                    android:textColor="@color/sand"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </FrameLayout>
+        </FrameLayout>
+
+        <!-- ============================================================ 4. RelativeLayout -->
+
+        <TextView
+            style="@style/SectionTitle"
+            android:text="4. RelativeLayout" />
+
+        <TextView
+            style="@style/SectionNote"
+            android:text="Each child says where it goes compared to its parent or a sibling: toEndOf, below, alignParentEnd. Older; ConstraintLayout replaced it." />
+
+        <RelativeLayout style="@style/Frame">
+
+            <TextView
+                android:id="@+id/rel_avatar"
+                style="@style/Avatar"
+                android:layout_alignParentStart="true"
+                android:backgroundTint="@color/gold"
+                android:text="S" />
+
+            <TextView
+                android:id="@+id/rel_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_toEndOf="@id/rel_avatar"
+                android:text="Sage"
+                android:textColor="@color/sand"
+                android:textSize="16sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/rel_name"
+                android:layout_alignStart="@id/rel_name"
+                android:text="Sentinel (below the name)"
+                android:textColor="@color/muted"
+                android:textSize="13sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:text="K/D 0.90"
+                android:textColor="@color/red"
+                android:textStyle="bold" />
+        </RelativeLayout>
+
+        <!-- ============================================================ 5. ConstraintLayout -->
+
+        <TextView
+            style="@style/SectionTitle"
+            android:text="5. ConstraintLayout: the agent card" />
+
+        <TextView
+            style="@style/SectionNote"
+            android:text="Each view is pinned by constraints: my start to the avatar's end, my end to the K/D's start... One flat layout, no nesting. Compare with AgentCard() in ListsAndCard.kt." />
+
+        <!--
+            Every view needs at least one horizontal AND one vertical constraint,
+            or it jumps to the top-left corner when the app runs.
+
+            width="0dp" in a ConstraintLayout means "match constraints":
+            stretch between whatever my start and end are pinned to.
+        -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card"
+            android:padding="12dp">
+
+            <TextView
+                android:id="@+id/card_avatar"
+                style="@style/Avatar"
+                android:backgroundTint="@color/red"
+                android:text="J"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <!-- Name and role form a vertical "packed" chain, centred next to the avatar -->
+            <TextView
+                android:id="@+id/card_name"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_marginEnd="8dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="Jett"
+                android:textColor="@color/sand"
+                android:textSize="16sp"
+                app:layout_constraintBottom_toTopOf="@id/card_role"
+                app:layout_constraintEnd_toStartOf="@id/card_kd"
+                app:layout_constraintStart_toEndOf="@id/card_avatar"
+                app:layout_constraintTop_toTopOf="@id/card_avatar"
+                app:layout_constraintVertical_chainStyle="packed" />
+
+            <TextView
+                android:id="@+id/card_role"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="Duelist"
+                android:textColor="@color/muted"
+                android:textSize="13sp"
+                app:layout_constraintBottom_toBottomOf="@id/card_avatar"
+                app:layout_constraintEnd_toEndOf="@id/card_name"
+                app:layout_constraintStart_toStartOf="@id/card_name"
+                app:layout_constraintTop_toBottomOf="@id/card_name" />
+
+            <!-- Text is set from Kotlin in ViewsActivity, to show findViewById -->
+            <TextView
+                android:id="@+id/card_kd"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/teal"
+                android:textStyle="bold"
+                app:layout_constraintBottom_toBottomOf="@id/card_avatar"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@id/card_avatar" />
+
+            <!--
+                Three stats in a horizontal chain: each one is pinned to its neighbours.
+                All three have width 0dp, so the chain shares the width equally
+                (same as weight(1f) on each one in Compose).
+            -->
+            <TextView
+                android:id="@+id/stat_kills"
+                style="@style/Stat"
+                android:layout_width="0dp"
+                android:layout_marginTop="10dp"
+                android:text="24\nKills"
+                app:layout_constraintEnd_toStartOf="@id/stat_deaths"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/card_avatar" />
+
+            <TextView
+                android:id="@+id/stat_deaths"
+                style="@style/Stat"
+                android:layout_width="0dp"
+                android:layout_marginHorizontal="8dp"
+                android:text="12\nDeaths"
+                app:layout_constraintEnd_toStartOf="@id/stat_assists"
+                app:layout_constraintStart_toEndOf="@id/stat_kills"
+                app:layout_constraintTop_toTopOf="@id/stat_kills" />
+
+            <TextView
+                android:id="@+id/stat_assists"
+                style="@style/Stat"
+                android:layout_width="0dp"
+                android:text="3\nAssists"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/stat_deaths"
+                app:layout_constraintTop_toTopOf="@id/stat_kills" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- ============================================================ 6. Views that do things -->
+
+        <TextView
+            style="@style/SectionTitle"
+            android:text="6. Input, button, output" />
+
+        <TextView
+            style="@style/SectionNote"
+            android:text="XML only describes the views. The behaviour (what happens on a click) is Kotlin code in ViewsActivity.kt, which finds these views by their android:id." />
+
+        <LinearLayout
+            style="@style/Frame"
+            android:orientation="vertical">
+
+            <!-- android:id="@+id/name_input": the + creates a new id, R.id.name_input -->
+            <EditText
+                android:id="@+id/name_input"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Agent name"
+                android:importantForAutofill="no"
+                android:inputType="textPersonName"
+                android:textColor="@color/sand"
+                android:textColorHint="@color/muted" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <!-- weight 1 on the text pushes the button to the end, like Spacer(weight) in Compose -->
+                <TextView
+                    android:id="@+id/result_text"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="No agent locked in yet"
+                    android:textColor="@color/sand" />
+
+                <Button
+                    android:id="@+id/lock_in_button"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:backgroundTint="@color/red"
+                    android:text="Lock in"
+                    android:textColor="@color/sand" />
+            </LinearLayout>
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

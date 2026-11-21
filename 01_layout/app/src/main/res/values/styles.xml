@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    A style is a named bundle of attributes. Instead of repeating 6 attributes on every tile,
+    write style="@style/Tile" once. Attributes set on the view itself override the style.
+    (Compose does the same thing with a reusable function like Tile() in demos/Common.kt.)
+-->
+<resources>
+
+    <style name="SectionTitle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">16dp</item>
+        <item name="android:textColor">@color/red</item>
+        <item name="android:textSize">18sp</item>
+    </style>
+
+    <style name="SectionNote">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">8dp</item>
+        <item name="android:textColor">@color/muted</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+
+    <!-- The thin outline around each example: shows the PARENT's bounds -->
+    <style name="Frame">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/bg_frame</item>
+        <item name="android:padding">8dp</item>
+    </style>
+
+    <!-- A coloured label. Set android:backgroundTint on each one to pick its colour. -->
+    <style name="Tile">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/bg_tile</item>
+        <item name="android:paddingHorizontal">12dp</item>
+        <item name="android:paddingVertical">8dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- A circle with one letter in it -->
+    <style name="Avatar">
+        <item name="android:layout_width">48dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:background">@drawable/bg_circle</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Stat">
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/bg_stat</item>
+        <item name="android:paddingVertical">6dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">@color/sand</item>
+    </style>
+
+</resources>

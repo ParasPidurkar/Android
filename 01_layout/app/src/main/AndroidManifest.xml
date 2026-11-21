@@ -1,0 +1,23 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application
+        android:allowBackup="true"
+        android:label="Valo Layouts"
+        android:theme="@android:style/Theme.Material.NoActionBar">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- The XML Views version. Opened from the "XML Views" tab, so it doesn't need to be exported. -->
+        <activity
+            android:name=".views.ViewsActivity"
+            android:exported="false"
+            android:label="Layouts with XML Views" />
+    </application>
+
+</manifest>
