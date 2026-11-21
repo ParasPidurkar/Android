@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    A wide (16:9) picture used for the scaleType demos.
+    Its "intrinsic size" is 240dp x 135dp: that is how big it is when nothing scales it.
+    The four sand squares in the corners make it easy to see when a scaleType CROPS the image.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="240dp"
+    android:height="135dp"
+    android:viewportWidth="240"
+    android:viewportHeight="135">
+    <!-- sky -->
+    <path android:fillColor="#FF1F2933" android:pathData="M0,0H240V135H0Z" />
+    <!-- sun -->
+    <path android:fillColor="#FFF5C451" android:pathData="M172,35a18,18 0 1,0 36,0a18,18 0 1,0 -36,0Z" />
+    <!-- mountains -->
+    <path android:fillColor="#FF4CD6B0" android:pathData="M0,110L50,55L95,100L140,45L200,105L240,70V135H0Z" />
+    <!-- ground -->
+    <path android:fillColor="#FFFF4655" android:pathData="M0,135V115Q60,95 120,112T240,108V135Z" />
+    <!-- corner markers -->
+    <path android:fillColor="#FFECE8E1" android:pathData="M0,0h14v14h-14zM226,0h14v14h-14zM0,121h14v14h-14zM226,121h14v14h-14z" />
+</vector>

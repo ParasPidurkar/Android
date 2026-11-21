@@ -1,0 +1,350 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Every RelativeLayout lesson on one scrolling screen.
+    Read it top to bottom alongside the README: each section is numbered the same way.
+
+    RelativeLayout in one sentence: each child is placed by RULES relative to the PARENT
+    ("align to the parent's bottom") or to a SIBLING ("below @id/title").
+    A child with no rules goes to the top-left corner, like in a FrameLayout.
+-->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ink">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="RelativeLayout"
+            android:textColor="@color/sand"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+
+        <TextView
+            style="@style/SectionNote"
+            android:text="Place each child by rules: relative to the parent, or relative to another child (by id)." />
+
+        <!-- ============================================================ -->
+        <!-- 1. No rules = top-left, overlapping                           -->
+        <!-- ============================================================ -->
+        <TextView
+            style="@style/SectionTitle"
+            android:text="1. No rules = overlap" />
+
+        <TextView
+            style="@style/SectionNote"
+            android:text="Three children with no rules all land in the top-left corner, stacked like a FrameLayout. RelativeLayout does nothing until you give it rules." />
+
+        <RelativeLayout style="@style/Frame">
+
+            <TextView style="@style/Block" android:backgroundTint="@color/red" android:paddingHorizontal="40dp" android:paddingVertical="24dp" android:text="1" />
+            <TextView style="@style/Block" android:backgroundTint="@color/teal" android:paddingHorizontal="24dp" android:paddingVertical="14dp" android:text="2" />
+            <TextView style="@style/Block" android:backgroundTint="@color/gold" android:text="3" />
+        </RelativeLayout>
+
+        <!-- ============================================================ -->
+        <!-- 2. Rules relative to the PARENT                               -->
+        <!-- ============================================================ -->
+        <TextView
+            style="@style/SectionTitle"
+            android:text="2. Relative to the parent" />
+
+        <TextView
+            style="@style/SectionNote"
+            android:text="alignParentTop / Bottom / Start / End and centerInParent / centerHorizontal / centerVertical. Combine two to reach any of the 9 spots." />
+
+        <RelativeLayout
+            style="@style/Frame"
+            android:layout_height="200dp">
+
+            <TextView style="@style/Block" android:text="Top+Start"
+                android:layout_alignParentTop="true" android:layout_alignParentStart="true" />
+
+            <TextView style="@style/Block" android:text="Top+centerH"
+                android:layout_alignParentTop="true" android:layout_centerHorizontal="true" />
+
+            <TextView style="@style/Block" android:text="Top+End"
+                android:layout_alignParentTop="true" android:layout_alignParentEnd="true" />
+
+            <TextView style="@style/Block" android:text="centerV+Start"
+                android:layout_centerVertical="true" android:layout_alignParentStart="true" />
+
+            <TextView style="@style/Block" android:backgroundTint="@color/gold" android:text="centerInParent"
+                android:layout_centerInParent="true" />
+
+            <TextView style="@style/Block" android:text="centerV+End"
+                android:layout_centerVertical="true" android:layout_alignParentEnd="true" />
+
+            <TextView style="@style/Block" android:text="Bottom+Start"
+                android:layout_alignParentBottom="true" android:layout_alignParentStart="true" />
+
+            <TextView style="@style/Block" android:text="Bottom+centerH"
+                android:layout_alignParentBottom="true" android:layout_centerHorizontal="true" />
+
+            <TextView style="@style/Block" android:text="Bottom+End"
+                android:layout_alignParentBottom="true" android:layout_alignParentEnd="true" />
+        </RelativeLayout>
+
+        <!-- ============================================================ -->
+        <!-- 3. Rules relative to a SIBLING: position                      -->
+        <!-- ============================================================ -->
+        <TextView
+            style="@style/SectionTitle"
+            android:text="3. Relative to a sibling" />
+
+        <TextView
+            style="@style/SectionNote"
+            android:text="above / below / toStartOf / toEndOf another child, by its id. 'below' only sets the vertical position, so each one also needs an align rule for the other direction." />
+
+        <RelativeLayout
+            style="@style/Frame"
+            android:layout_height="210dp">
+
+            <!-- The anchor everything else refers to -->
+            <TextView
+                android:id="@+id/you"
+                style="@style/Block"
+                android:layout_centerInParent="true"
+                android:backgroundTint="@color/gold"
+                android:paddingHorizontal="20dp"
+                android:paddingVertical="16dp"
+                android:text="YOU" />
+
+            <!-- above YOU + same left edge as YOU -->
+            <TextView style="@style/Block" android:backgroundTint="@color/red" android:text="above"
+                android:layout_above="@id/you" android:layout_alignStart="@id/you" />
+
+            <!-- below YOU + same right edge as YOU -->
+            <TextView style="@style/Block" android:backgroundTint="@color/red" android:text="below"
+                android:layout_below="@id/you" android:layout_alignEnd="@id/you" />
+
+            <!-- left of YOU + same top as YOU -->
+            <TextView style="@style/Block" android:text="toStartOf"
+                android:layout_toStartOf="@id/you" android:layout_alignTop="@id/you" />
+
+            <!-- right of YOU + same bottom as YOU -->
+            <TextView style="@style/Block" android:text="toEndOf"
+                android:layout_toEndOf="@id/you" android:layout_alignBottom="@id/you" />
+        </RelativeLayout>
+
+        <!-- ============================================================ -->
+        <!-- 4. Lining up edges with a sibling                             -->
+        <!-- ============================================================ -->
+        <TextView
+            style="@style/SectionTitle"
+            android:text="4. Lining up with a sibling" />
+
+        <TextView
+            style="@style/SectionNote"
+            android:text="alignTop / alignBottom / alignStart / alignEnd make an edge match the same edge of another view. alignBaseline lines up the text." />
+
+        <RelativeLayout style="@style/Frame">
+
+            <TextView
+                android:id="@+id/tall"
+                style="@style/Block"
+                android:layout_width="80dp"
+                android:layout_height="110dp"
+                android:backgroundTint="@color/gold"
+                android:text="tall" />
+
+            <TextView style="@style/Block" android:text="alignTop"
+                android:layout_marginStart="8dp"
+                android:layout_toEndOf="@id/tall" android:layout_alignTop="@id/tall" />
+
+            <TextView style="@style/Block" android:text="alignBottom"
+                android:layout_marginStart="8dp"
+                android:layout_toEndOf="@id/tall" android:layout_alignBottom="@id/tall" />
+
+            <!-- Stretched: BOTH alignTop and alignBottom -> exactly as tall as "tall" -->
+            <TextView style="@style/Block" android:backgroundTint="@color/red" android:text="alignTop\n+\nalignBottom"
+                android:layout_alignParentEnd="true"
+                android:layout_alignTop="@id/tall" android:layout_alignBottom="@id/tall" />
+        </RelativeLayout>
+
+        <TextView style="@style/SmallLabel" android:text="alignBaseline" />
+
+        <RelativeLayout style="@style/Frame">
+
+            <TextView
+                android:id="@+id/kills_number"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="24"
+                android:textColor="@color/sand"
+                android:textSize="44sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignBaseline="@id/kills_number"
+                android:layout_marginStart="6dp"
+                android:layout_toEndOf="@id/kills_number"
+                android:text="kills (alignBaseline)"
+                android:textColor="@color/muted"
+                android:textSize="14sp" />
+        </RelativeLayout>
+
+        <!-- ============================================================ -->
+        <!-- 5. Stretching between two anchors                             -->
+        <!-- ============================================================ -->
+        <TextView
+            style="@style/SectionTitle"
+            android:text="5. Fill the space between" />
+
+        <TextView
+            style="@style/SectionNote"
+            android:text="Give a match_parent child BOTH toEndOf A and toStartOf B: it stretches exactly between them. RelativeLayout has no weight; this is how you 'fill the rest'." />
+
+        <RelativeLayout style="@style/Frame">
+
+            <TextView
+                android:id="@+id/left_block"
+                style="@style/Block"
+                android:layout_alignParentStart="true"
+                android:backgroundTint="@color/muted"
+                android:text="Search" />
+
+            <TextView
+                android:id="@+id/right_block"
+                style="@style/Block"
+                android:layout_alignParentEnd="true"
+                android:backgroundTint="@color/red"
+                android:text="GO" />
+
+            <TextView
+                style="@style/Block"
+                android:layout_width="match_parent"
+                android:layout_alignTop="@id/left_block"
+                android:layout_alignBottom="@id/left_block"
+                android:layout_marginHorizontal="6dp"
+                android:layout_toStartOf="@id/right_block"
+                android:layout_toEndOf="@id/left_block"
+                android:backgroundTint="@color/sand"
+                android:gravity="center_vertical|start"
+                android:text="toEndOf + toStartOf" />
+        </RelativeLayout>
+
+        <!-- ============================================================ -->
+        <!-- 6. A real list row, flat                                      -->
+        <!-- ============================================================ -->
+        <TextView
+            style="@style/SectionTitle"
+            android:text="6. A real row, no nesting" />
+
+        <TextView
+            style="@style/SectionNote"
+            android:text="The same list row as 04_linearlayout section 7, but FLAT: one RelativeLayout, four children, no nested layouts." />
+
+        <RelativeLayout
+            style="@style/Frame"
+            android:padding="12dp">
+
+            <ImageView
+                android:id="@+id/row_avatar"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:layout_alignParentStart="true"
+                android:layout_centerVertical="true"
+                android:background="@drawable/bg_circle"
+                android:contentDescription="@string/cd_avatar"
+                android:scaleType="centerCrop"
+                android:src="@drawable/img_map" />
+
+            <TextView
+                android:id="@+id/row_badge"
+                style="@style/Badge"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:backgroundTint="@color/teal"
+                android:text="ONLINE"
+                android:textColor="@color/ink" />
+
+            <!-- between avatar and badge, aligned to the avatar's top -->
+            <TextView
+                android:id="@+id/row_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignTop="@id/row_avatar"
+                android:layout_marginHorizontal="12dp"
+                android:layout_marginTop="4dp"
+                android:layout_toStartOf="@id/row_badge"
+                android:layout_toEndOf="@id/row_avatar"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="Paras"
+                android:textColor="@color/sand"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+            <!-- below the name, same start edge, also stops before the badge -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignStart="@id/row_name"
+                android:layout_below="@id/row_name"
+                android:layout_marginEnd="12dp"
+                android:layout_toStartOf="@id/row_badge"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="Duelist · Immortal 2 · last played 2h ago on Ascent"
+                android:textColor="@color/muted"
+                android:textSize="13sp" />
+        </RelativeLayout>
+
+        <!-- ============================================================ -->
+        <!-- 7. Playground                                                 -->
+        <!-- ============================================================ -->
+        <TextView
+            style="@style/SectionTitle"
+            android:text="7. Playground" />
+
+        <TextView
+            style="@style/SectionNote"
+            android:text="Rules are LayoutParams, so Kotlin can change them. 'Next rule' gives MOVER new rules relative to ANCHOR. 'Move anchor' moves ANCHOR: MOVER follows, because its rules point at ANCHOR's id." />
+
+        <RelativeLayout
+            android:id="@+id/playground"
+            android:layout_width="match_parent"
+            android:layout_height="220dp"
+            android:background="@drawable/bg_box"
+            android:padding="6dp">
+
+            <TextView
+                android:id="@+id/anchor"
+                style="@style/Block"
+                android:layout_centerInParent="true"
+                android:backgroundTint="@color/gold"
+                android:paddingHorizontal="20dp"
+                android:paddingVertical="16dp"
+                android:text="ANCHOR" />
+
+            <TextView
+                android:id="@+id/mover"
+                style="@style/Block"
+                android:backgroundTint="@color/red"
+                android:text="MOVER" />
+        </RelativeLayout>
+
+        <TextView
+            android:id="@+id/playground_info"
+            style="@style/InfoLabel" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp">
+
+            <Button android:id="@+id/next_rule_button" style="@style/ActionButton" android:text="Next rule" />
+            <Button android:id="@+id/move_anchor_button" style="@style/ActionButton" android:text="Move anchor" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>
