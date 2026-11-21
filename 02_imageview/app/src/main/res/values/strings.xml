@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- contentDescription text: read aloud by TalkBack for people who can't see the screen -->
+    <string name="cd_map">A map with mountains and a sun</string>
+    <string name="cd_star">Star</string>
+    <string name="cd_shield">Shield</string>
+    <string name="cd_crosshair">Crosshair</string>
+    <string name="cd_avatar">Player avatar</string>
+    <string name="cd_playground">Playground image</string>
+</resources>

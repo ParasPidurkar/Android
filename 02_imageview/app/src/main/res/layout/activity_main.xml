@@ -1,0 +1,363 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Every ImageView lesson on one scrolling screen.
+    Read it top to bottom alongside the README: each section is numbered the same way.
+-->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ink">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ImageView"
+            android:textColor="@color/sand"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+
+        <TextView
+            style="@style/SectionNote"
+            android:text="A View that draws a picture (a Drawable). Everything below is plain XML." />
+
+        <!-- ============================================================ -->
+        <!-- 1. The basics: src + contentDescription                       -->
+        <!-- ============================================================ -->
+        <TextView
+            style="@style/SectionTitle"
+            android:text="1. The basics" />
+
+        <TextView
+            style="@style/SectionNote"
+            android:text="android:src picks the image. wrap_content = the image's own (intrinsic) size: 240dp x 135dp here." />
+
+        <LinearLayout style="@style/Frame">
+
+            <ImageView
+                android:id="@+id/basic_image"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:contentDescription="@string/cd_map"
+                android:src="@drawable/img_map" />
+        </LinearLayout>
+
+        <!-- ============================================================ -->
+        <!-- 2. scaleType                                                  -->
+        <!-- ============================================================ -->
+        <TextView
+            style="@style/SectionTitle"
+            android:text="2. scaleType" />
+
+        <TextView
+            style="@style/SectionNote"
+            android:text="Same image, same box (dashed), only scaleType changes. It decides how the image is sized and placed when the box is not the image's shape." />
+
+        <LinearLayout
+            style="@style/Frame"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <LinearLayout style="@style/ScaleCell">
+                    <TextView style="@style/ScaleLabel" android:text="fitCenter (default)" />
+                    <ImageView style="@style/ScaleImage" android:scaleType="fitCenter" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/ScaleCell">
+                    <TextView style="@style/ScaleLabel" android:text="centerCrop" />
+                    <ImageView style="@style/ScaleImage" android:scaleType="centerCrop" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <LinearLayout style="@style/ScaleCell">
+                    <TextView style="@style/ScaleLabel" android:text="fitXY" />
+                    <ImageView style="@style/ScaleImage" android:scaleType="fitXY" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/ScaleCell">
+                    <TextView style="@style/ScaleLabel" android:text="center" />
+                    <ImageView style="@style/ScaleImage" android:scaleType="center" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <LinearLayout style="@style/ScaleCell">
+                    <TextView style="@style/ScaleLabel" android:text="fitStart" />
+                    <ImageView style="@style/ScaleImage" android:scaleType="fitStart" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/ScaleCell">
+                    <TextView style="@style/ScaleLabel" android:text="fitEnd" />
+                    <ImageView style="@style/ScaleImage" android:scaleType="fitEnd" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <LinearLayout style="@style/ScaleCell">
+                    <TextView style="@style/ScaleLabel" android:text="centerInside" />
+                    <ImageView style="@style/ScaleImage" android:scaleType="centerInside" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/ScaleCell">
+                    <TextView style="@style/ScaleLabel" android:text="matrix" />
+                    <ImageView style="@style/ScaleImage" android:scaleType="matrix" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- ============================================================ -->
+        <!-- 3. adjustViewBounds                                           -->
+        <!-- ============================================================ -->
+        <TextView
+            style="@style/SectionTitle"
+            android:text="3. adjustViewBounds" />
+
+        <TextView
+            style="@style/SectionNote"
+            android:text="Both are match_parent wide, wrap_content tall. With adjustViewBounds=true the view's height shrinks to fit the image's aspect ratio, so there's no empty band." />
+
+        <LinearLayout
+            style="@style/Frame"
+            android:orientation="vertical">
+
+            <TextView style="@style/SmallLabel" android:text="adjustViewBounds = false (default)" />
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_box"
+                android:contentDescription="@null"
+                android:src="@drawable/img_map" />
+
+            <TextView style="@style/SmallLabel" android:text="adjustViewBounds = true" />
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:adjustViewBounds="true"
+                android:background="@drawable/bg_box"
+                android:contentDescription="@null"
+                android:src="@drawable/img_map" />
+        </LinearLayout>
+
+        <!-- ============================================================ -->
+        <!-- 4. src vs background                                          -->
+        <!-- ============================================================ -->
+        <TextView
+            style="@style/SectionTitle"
+            android:text="4. src vs background" />
+
+        <TextView
+            style="@style/SectionNote"
+            android:text="src is the content: it follows scaleType. background is always stretched to fill the whole view." />
+
+        <LinearLayout style="@style/Frame">
+
+            <LinearLayout style="@style/ScaleCell">
+                <TextView style="@style/ScaleLabel" android:text="src" />
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="120dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_star" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/ScaleCell">
+                <TextView style="@style/ScaleLabel" android:text="background" />
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="120dp"
+                    android:background="@drawable/ic_star"
+                    android:contentDescription="@null" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- ============================================================ -->
+        <!-- 5. tint and alpha                                             -->
+        <!-- ============================================================ -->
+        <TextView
+            style="@style/SectionTitle"
+            android:text="5. tint and alpha" />
+
+        <TextView
+            style="@style/SectionNote"
+            android:text="One white icon file, recoloured with android:tint. android:alpha makes the whole view see-through (0 = invisible, 1 = solid)." />
+
+        <LinearLayout
+            style="@style/Frame"
+            android:gravity="center_vertical">
+
+            <ImageView
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_margin="6dp"
+                android:contentDescription="@string/cd_star"
+                android:src="@drawable/ic_star" />
+
+            <ImageView
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_margin="6dp"
+                android:contentDescription="@string/cd_star"
+                android:src="@drawable/ic_star"
+                android:tint="@color/red" />
+
+            <ImageView
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_margin="6dp"
+                android:contentDescription="@string/cd_star"
+                android:src="@drawable/ic_star"
+                android:tint="@color/teal" />
+
+            <ImageView
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_margin="6dp"
+                android:contentDescription="@string/cd_star"
+                android:src="@drawable/ic_star"
+                android:tint="@color/gold" />
+
+            <ImageView
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_margin="6dp"
+                android:alpha="0.3"
+                android:contentDescription="@string/cd_star"
+                android:src="@drawable/ic_star"
+                android:tint="@color/gold" />
+        </LinearLayout>
+
+        <!-- ============================================================ -->
+        <!-- 6. Rounded corners and circles                                -->
+        <!-- ============================================================ -->
+        <TextView
+            style="@style/SectionTitle"
+            android:text="6. Rounded and circle" />
+
+        <TextView
+            style="@style/SectionNote"
+            android:text="Give the ImageView a shape background, then turn on clipToOutline (done in MainActivity.kt). The image gets cut to that shape." />
+
+        <LinearLayout
+            style="@style/Frame"
+            android:gravity="center_vertical">
+
+            <ImageView
+                android:id="@+id/rounded_image"
+                android:layout_width="120dp"
+                android:layout_height="90dp"
+                android:layout_margin="6dp"
+                android:background="@drawable/bg_rounded"
+                android:contentDescription="@string/cd_map"
+                android:scaleType="centerCrop"
+                android:src="@drawable/img_map" />
+
+            <ImageView
+                android:id="@+id/circle_image"
+                android:layout_width="90dp"
+                android:layout_height="90dp"
+                android:layout_margin="6dp"
+                android:background="@drawable/bg_circle"
+                android:contentDescription="@string/cd_avatar"
+                android:scaleType="centerCrop"
+                android:src="@drawable/img_map" />
+
+            <ImageView
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:layout_margin="6dp"
+                android:background="@drawable/bg_circle"
+                android:contentDescription="@string/cd_shield"
+                android:padding="14dp"
+                android:src="@drawable/ic_shield"
+                android:tint="@color/teal" />
+        </LinearLayout>
+
+        <!-- ============================================================ -->
+        <!-- 7. Playground: change an ImageView from Kotlin                -->
+        <!-- ============================================================ -->
+        <TextView
+            style="@style/SectionTitle"
+            android:text="7. Playground" />
+
+        <TextView
+            style="@style/SectionNote"
+            android:text="Each button calls a setter on the ImageView from MainActivity.kt. Try the small icons with scaleType center." />
+
+        <LinearLayout
+            style="@style/Frame"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/playground_image"
+                android:layout_width="match_parent"
+                android:layout_height="200dp"
+                android:background="@drawable/bg_box"
+                android:contentDescription="@string/cd_playground"
+                android:scaleType="fitCenter"
+                android:src="@drawable/img_map" />
+
+            <TextView
+                android:id="@+id/playground_info"
+                style="@style/ScaleLabel"
+                android:layout_marginTop="8dp"
+                android:text="" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp">
+
+                <Button
+                    android:id="@+id/next_image_button"
+                    style="@style/ActionButton"
+                    android:text="Next image" />
+
+                <Button
+                    android:id="@+id/next_scale_button"
+                    style="@style/ActionButton"
+                    android:text="Next scaleType" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <Button
+                    android:id="@+id/tint_button"
+                    style="@style/ActionButton"
+                    android:text="Tint" />
+
+                <Button
+                    android:id="@+id/rotate_button"
+                    style="@style/ActionButton"
+                    android:text="Rotate" />
+
+                <Button
+                    android:id="@+id/fade_button"
+                    style="@style/ActionButton"
+                    android:text="Fade" />
+            </LinearLayout>
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

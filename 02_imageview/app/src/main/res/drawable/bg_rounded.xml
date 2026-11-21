@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Used as an OUTLINE: with clipToOutline = true the ImageView is cut to this rounded rectangle -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/stat" />
+    <corners android:radius="20dp" />
+</shape>
