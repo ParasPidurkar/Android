@@ -1,0 +1,421 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Every LinearLayout lesson on one scrolling screen.
+    Read it top to bottom alongside the README: each section is numbered the same way.
+
+    LinearLayout in one sentence: it puts its children in ONE line, one after another,
+    either top to bottom (vertical) or left to right (horizontal).
+
+    (This whole screen is itself a vertical LinearLayout inside a ScrollView.)
+-->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ink">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="LinearLayout"
+            android:textColor="@color/sand"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+
+        <TextView
+            style="@style/SectionNote"
+            android:text="Children in a single row or column, one after another. The most used layout in classic Android." />
+
+        <!-- ============================================================ -->
+        <!-- 1. orientation                                                -->
+        <!-- ============================================================ -->
+        <TextView
+            style="@style/SectionTitle"
+            android:text="1. orientation" />
+
+        <TextView
+            style="@style/SectionNote"
+            android:text="The same three children, two orientations. If you leave orientation out, it's HORIZONTAL: a classic bug when children 'disappear' off the right edge." />
+
+        <TextView style="@style/SmallLabel" android:text="orientation=&quot;vertical&quot;" />
+
+        <LinearLayout
+            style="@style/Frame"
+            android:orientation="vertical">
+
+            <TextView style="@style/Block" android:backgroundTint="@color/red" android:text="1" />
+            <TextView style="@style/Block" android:backgroundTint="@color/teal" android:text="2" />
+            <TextView style="@style/Block" android:backgroundTint="@color/gold" android:text="3" />
+        </LinearLayout>
+
+        <TextView style="@style/SmallLabel" android:text="orientation=&quot;horizontal&quot;" />
+
+        <LinearLayout
+            style="@style/Frame"
+            android:orientation="horizontal">
+
+            <TextView style="@style/Block" android:backgroundTint="@color/red" android:text="1" />
+            <TextView style="@style/Block" android:backgroundTint="@color/teal" android:text="2" />
+            <TextView style="@style/Block" android:backgroundTint="@color/gold" android:text="3" />
+        </LinearLayout>
+
+        <!-- ============================================================ -->
+        <!-- 2. layout_weight                                              -->
+        <!-- ============================================================ -->
+        <TextView
+            style="@style/SectionTitle"
+            android:text="2. layout_weight" />
+
+        <TextView
+            style="@style/SectionNote"
+            android:text="weight shares out the LEFTOVER space. Set the size along the orientation to 0dp so the weight decides all of it." />
+
+        <TextView style="@style/SmallLabel" android:text="1 : 1 : 1  (equal columns)" />
+
+        <LinearLayout style="@style/Frame">
+
+            <TextView style="@style/Block" android:layout_width="0dp" android:layout_weight="1" android:backgroundTint="@color/red" android:text="1" />
+            <TextView style="@style/Block" android:layout_width="0dp" android:layout_weight="1" android:backgroundTint="@color/teal" android:text="1" />
+            <TextView style="@style/Block" android:layout_width="0dp" android:layout_weight="1" android:backgroundTint="@color/gold" android:text="1" />
+        </LinearLayout>
+
+        <TextView style="@style/SmallLabel" android:text="1 : 2 : 1" />
+
+        <LinearLayout style="@style/Frame">
+
+            <TextView style="@style/Block" android:layout_width="0dp" android:layout_weight="1" android:backgroundTint="@color/red" android:text="1" />
+            <TextView style="@style/Block" android:layout_width="0dp" android:layout_weight="2" android:backgroundTint="@color/teal" android:text="2" />
+            <TextView style="@style/Block" android:layout_width="0dp" android:layout_weight="1" android:backgroundTint="@color/gold" android:text="1" />
+        </LinearLayout>
+
+        <TextView style="@style/SmallLabel" android:text="only one child has weight = 'fill the rest'" />
+
+        <LinearLayout
+            style="@style/Frame"
+            android:gravity="center_vertical">
+
+            <TextView style="@style/Block" android:backgroundTint="@color/muted" android:text="Search" />
+
+            <TextView
+                style="@style/Block"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_marginHorizontal="6dp"
+                android:backgroundTint="@color/sand"
+                android:gravity="center_vertical|start"
+                android:text="weight=1 takes all the rest" />
+
+            <TextView style="@style/Block" android:backgroundTint="@color/red" android:text="GO" />
+        </LinearLayout>
+
+        <TextView style="@style/SmallLabel" android:text="empty View with weight = a spring that pushes" />
+
+        <LinearLayout
+            style="@style/Frame"
+            android:gravity="center_vertical">
+
+            <TextView style="@style/Block" android:backgroundTint="@color/teal" android:text="Left" />
+
+            <!-- Spacer: takes all free space, so "Right" is pushed to the far end -->
+            <View
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <TextView style="@style/Block" android:backgroundTint="@color/gold" android:text="Right" />
+        </LinearLayout>
+
+        <!-- ============================================================ -->
+        <!-- 3. weightSum                                                  -->
+        <!-- ============================================================ -->
+        <TextView
+            style="@style/SectionTitle"
+            android:text="3. weightSum" />
+
+        <TextView
+            style="@style/SectionNote"
+            android:text="Normally the total is the sum of the children's weights. weightSum fixes the total, so a child can take a PERCENTAGE and leave the rest empty." />
+
+        <LinearLayout
+            style="@style/Frame"
+            android:orientation="vertical">
+
+            <TextView style="@style/SmallLabel" android:text="weightSum=10, child weight=7  -> 70%" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_box"
+                android:weightSum="10">
+
+                <TextView style="@style/Block" android:layout_width="0dp" android:layout_weight="7" android:backgroundTint="@color/red" android:text="70%" />
+            </LinearLayout>
+
+            <TextView style="@style/SmallLabel" android:text="weightSum=10, weights 3 + 2  -> 30% + 20%" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_box"
+                android:weightSum="10">
+
+                <TextView style="@style/Block" android:layout_width="0dp" android:layout_weight="3" android:backgroundTint="@color/teal" android:text="30%" />
+                <TextView style="@style/Block" android:layout_width="0dp" android:layout_weight="2" android:backgroundTint="@color/gold" android:text="20%" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- ============================================================ -->
+        <!-- 4. gravity vs layout_gravity                                  -->
+        <!-- ============================================================ -->
+        <TextView
+            style="@style/SectionTitle"
+            android:text="4. gravity vs layout_gravity" />
+
+        <TextView
+            style="@style/SectionNote"
+            android:text="gravity on the LinearLayout moves ALL children as a group. layout_gravity on ONE child only works ACROSS the orientation: in a vertical layout only left/center/right work." />
+
+        <TextView style="@style/SmallLabel" android:text="gravity=&quot;center&quot; on the parent" />
+
+        <LinearLayout
+            style="@style/Frame"
+            android:layout_height="90dp"
+            android:gravity="center">
+
+            <TextView style="@style/Block" android:backgroundTint="@color/red" android:text="1" />
+            <TextView style="@style/Block" android:backgroundTint="@color/teal" android:text="2" />
+            <TextView style="@style/Block" android:backgroundTint="@color/gold" android:text="3" />
+        </LinearLayout>
+
+        <TextView style="@style/SmallLabel" android:text="vertical: layout_gravity per child" />
+
+        <LinearLayout
+            style="@style/Frame"
+            android:orientation="vertical">
+
+            <TextView style="@style/Block" android:layout_gravity="start" android:backgroundTint="@color/red" android:text="start" />
+            <TextView style="@style/Block" android:layout_gravity="center_horizontal" android:backgroundTint="@color/teal" android:text="center_horizontal" />
+            <TextView style="@style/Block" android:layout_gravity="end" android:backgroundTint="@color/gold" android:text="end" />
+        </LinearLayout>
+
+        <TextView style="@style/SmallLabel" android:text="horizontal: layout_gravity per child" />
+
+        <LinearLayout
+            style="@style/Frame"
+            android:layout_height="100dp">
+
+            <TextView style="@style/Block" android:layout_gravity="top" android:backgroundTint="@color/red" android:text="top" />
+            <TextView style="@style/Block" android:layout_gravity="center_vertical" android:backgroundTint="@color/teal" android:text="center_v" />
+            <TextView style="@style/Block" android:layout_gravity="bottom" android:backgroundTint="@color/gold" android:text="bottom" />
+            <!-- Doesn't work: "end" is ALONG a horizontal layout, so it's ignored -->
+            <TextView style="@style/Block" android:layout_gravity="end" android:backgroundTint="@color/muted" android:text="end ✗" />
+        </LinearLayout>
+
+        <!-- ============================================================ -->
+        <!-- 5. baselineAligned                                            -->
+        <!-- ============================================================ -->
+        <TextView
+            style="@style/SectionTitle"
+            android:text="5. baselineAligned" />
+
+        <TextView
+            style="@style/SectionNote"
+            android:text="By default a horizontal LinearLayout lines texts up on their BASELINE (the line letters sit on), so different sizes still read as one line." />
+
+        <TextView style="@style/SmallLabel" android:text="baselineAligned=&quot;true&quot; (default)" />
+
+        <LinearLayout style="@style/Frame">
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="24" android:textColor="@color/sand" android:textSize="40sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:text="kills" android:textColor="@color/muted" android:textSize="14sp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:text="12" android:textColor="@color/sand" android:textSize="40sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:text="deaths" android:textColor="@color/muted" android:textSize="14sp" />
+        </LinearLayout>
+
+        <TextView style="@style/SmallLabel" android:text="baselineAligned=&quot;false&quot;" />
+
+        <LinearLayout
+            style="@style/Frame"
+            android:baselineAligned="false">
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="24" android:textColor="@color/sand" android:textSize="40sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:text="kills" android:textColor="@color/muted" android:textSize="14sp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:text="12" android:textColor="@color/sand" android:textSize="40sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:text="deaths" android:textColor="@color/muted" android:textSize="14sp" />
+        </LinearLayout>
+
+        <!-- ============================================================ -->
+        <!-- 6. divider and showDividers                                   -->
+        <!-- ============================================================ -->
+        <TextView
+            style="@style/SectionTitle"
+            android:text="6. Dividers" />
+
+        <TextView
+            style="@style/SectionNote"
+            android:text="LinearLayout can draw a drawable BETWEEN children by itself. No extra divider Views needed." />
+
+        <TextView style="@style/SmallLabel" android:text="showDividers=&quot;middle&quot;, dividerPadding=&quot;12dp&quot;" />
+
+        <LinearLayout
+            style="@style/Frame"
+            android:divider="@drawable/divider_line"
+            android:dividerPadding="12dp"
+            android:orientation="vertical"
+            android:showDividers="middle">
+
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="12dp" android:text="Settings" android:textColor="@color/sand" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="12dp" android:text="Agents" android:textColor="@color/sand" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="12dp" android:text="Career" android:textColor="@color/sand" />
+        </LinearLayout>
+
+        <TextView style="@style/SmallLabel" android:text="invisible divider = equal gaps" />
+
+        <LinearLayout
+            style="@style/Frame"
+            android:divider="@drawable/divider_gap"
+            android:showDividers="middle">
+
+            <TextView style="@style/Block" android:backgroundTint="@color/red" android:text="A" />
+            <TextView style="@style/Block" android:backgroundTint="@color/teal" android:text="B" />
+            <TextView style="@style/Block" android:backgroundTint="@color/gold" android:text="C" />
+            <TextView style="@style/Block" android:backgroundTint="@color/sand" android:text="D" />
+        </LinearLayout>
+
+        <!-- ============================================================ -->
+        <!-- 7. Nesting: a real list row                                   -->
+        <!-- ============================================================ -->
+        <TextView
+            style="@style/SectionTitle"
+            android:text="7. Nesting: a real row" />
+
+        <TextView
+            style="@style/SectionNote"
+            android:text="Real screens nest LinearLayouts: a horizontal row holding a vertical column. This is a typical list item." />
+
+        <!-- horizontal: [avatar] [text column, weight 1] [badge] -->
+        <LinearLayout
+            style="@style/Frame"
+            android:gravity="center_vertical"
+            android:padding="12dp">
+
+            <ImageView
+                android:id="@+id/row_avatar"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_circle"
+                android:contentDescription="@string/cd_avatar"
+                android:scaleType="centerCrop"
+                android:src="@drawable/img_map" />
+
+            <!-- vertical: name over subtitle. weight=1 so long text doesn't push the badge off screen -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="12dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="Paras"
+                    android:textColor="@color/sand"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="Duelist · Immortal 2 · last played 2h ago on Ascent"
+                    android:textColor="@color/muted"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/Badge"
+                android:text="ONLINE"
+                android:backgroundTint="@color/teal"
+                android:textColor="@color/ink" />
+        </LinearLayout>
+
+        <TextView style="@style/SmallLabel" android:text="stat bar: 3 equal vertical columns" />
+
+        <LinearLayout
+            style="@style/Frame"
+            android:divider="@drawable/divider_line"
+            android:dividerPadding="8dp"
+            android:showDividers="middle">
+
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center_horizontal" android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="2.00" android:textColor="@color/gold" android:textSize="22sp" android:textStyle="bold" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="K/D" android:textColor="@color/muted" android:textSize="12sp" />
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center_horizontal" android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="61%" android:textColor="@color/teal" android:textSize="22sp" android:textStyle="bold" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Win rate" android:textColor="@color/muted" android:textSize="12sp" />
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center_horizontal" android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="28%" android:textColor="@color/red" android:textSize="22sp" android:textStyle="bold" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Headshot" android:textColor="@color/muted" android:textSize="12sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- ============================================================ -->
+        <!-- 8. Playground                                                 -->
+        <!-- ============================================================ -->
+        <TextView
+            style="@style/SectionTitle"
+            android:text="8. Playground" />
+
+        <TextView
+            style="@style/SectionNote"
+            android:text="Change a LinearLayout from Kotlin. Each button calls one setter; the line under the box shows the current values." />
+
+        <LinearLayout
+            android:id="@+id/playground"
+            android:layout_width="match_parent"
+            android:layout_height="220dp"
+            android:background="@drawable/bg_box"
+            android:padding="6dp">
+
+            <TextView style="@style/Block" android:backgroundTint="@color/red" android:text="1" />
+            <TextView style="@style/Block" android:backgroundTint="@color/teal" android:text="2" />
+            <TextView style="@style/Block" android:backgroundTint="@color/gold" android:text="3" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/playground_info"
+            style="@style/InfoLabel" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp">
+
+            <Button android:id="@+id/orientation_button" style="@style/ActionButton" android:text="Orientation" />
+            <Button android:id="@+id/gravity_button" style="@style/ActionButton" android:text="Gravity" />
+            <Button android:id="@+id/weight_button" style="@style/ActionButton" android:text="Weights" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <Button android:id="@+id/add_button" style="@style/ActionButton" android:text="Add child" />
+            <Button android:id="@+id/remove_button" style="@style/ActionButton" android:text="Remove child" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>
