@@ -1,0 +1,611 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Every ConstraintLayout lesson on one scrolling screen.
+    Read it top to bottom alongside the README: each section is numbered the same way.
+
+    ConstraintLayout in one sentence: each side of a view is tied ("constrained") to a side of the
+    parent, another view, or a helper (guideline / barrier), like a rubber band.
+
+    Note the second namespace: ConstraintLayout attributes come from a LIBRARY, not from Android
+    itself, so they are written app:layout_constraint... instead of android:...
+-->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ink">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ConstraintLayout"
+            android:textColor="@color/sand"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+
+        <TextView
+            style="@style/SectionNote"
+            android:text="Tie each side of a view to the parent, another view, or a guideline. Flat, flexible, and Google's recommended layout for XML screens." />
+
+        <!-- ============================================================ -->
+        <!-- 1. Constraints 101                                            -->
+        <!-- ============================================================ -->
+        <TextView
+            style="@style/SectionTitle"
+            android:text="1. Constraints 101" />
+
+        <TextView
+            style="@style/SectionNote"
+            android:text="Every view needs at least ONE horizontal and ONE vertical constraint. Without them it jumps to the top-left corner when the app runs (Android Studio shows a red 'missing constraints' error)." />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            style="@style/Frame"
+            android:layout_height="140dp">
+
+            <!-- Top tied to parent top, Start tied to parent start, plus margins -->
+            <TextView
+                style="@style/Block"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="16dp"
+                android:text="Top_toTopOf=parent\nStart_toStartOf=parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <!-- Bottom tied to parent bottom, End tied to parent end -->
+            <TextView
+                style="@style/Block"
+                android:layout_marginEnd="24dp"
+                android:layout_marginBottom="16dp"
+                android:backgroundTint="@color/gold"
+                android:text="Bottom_toBottomOf=parent\nEnd_toEndOf=parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- ============================================================ -->
+        <!-- 2. Centering and bias                                         -->
+        <!-- ============================================================ -->
+        <TextView
+            style="@style/SectionTitle"
+            android:text="2. Centering and bias" />
+
+        <TextView
+            style="@style/SectionNote"
+            android:text="Constrain BOTH sides and the view sits in the middle, pulled equally by two rubber bands. bias moves it: 0 = all the way to start/top, 0.5 = centre, 1 = end/bottom." />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            style="@style/Frame"
+            android:layout_height="170dp">
+
+            <TextView
+                style="@style/Block"
+                android:backgroundTint="@color/gold"
+                android:text="centred (both sides)"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                style="@style/Block"
+                android:backgroundTint="@color/red"
+                android:text="horizontal_bias=0.1"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.1"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                style="@style/Block"
+                android:text="horizontal_bias=0.9"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.9"
+                app:layout_constraintStart_toStartOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- ============================================================ -->
+        <!-- 3. Relative to other views                                    -->
+        <!-- ============================================================ -->
+        <TextView
+            style="@style/SectionTitle"
+            android:text="3. Relative to other views" />
+
+        <TextView
+            style="@style/SectionNote"
+            android:text="Constrain to another view's id instead of parent. Read X_toYOf as 'my X side goes to their Y side'. Baseline_toBaselineOf lines up text." />
+
+        <androidx.constraintlayout.widget.ConstraintLayout style="@style/Frame">
+
+            <TextView
+                android:id="@+id/anchor_a"
+                style="@style/Block"
+                android:backgroundTint="@color/gold"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:paddingTop="16dp"
+                android:paddingBottom="16dp"
+                android:text="A"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <!-- my Start -> A's End, my Top -> A's Top -->
+            <TextView
+                style="@style/Block"
+                android:layout_marginStart="8dp"
+                android:text="Start_toEndOf=A\nTop_toTopOf=A"
+                app:layout_constraintStart_toEndOf="@id/anchor_a"
+                app:layout_constraintTop_toTopOf="@id/anchor_a" />
+
+            <!-- my Top -> A's Bottom, my Start -> A's Start -->
+            <TextView
+                android:id="@+id/below_a"
+                style="@style/Block"
+                android:layout_marginTop="8dp"
+                android:backgroundTint="@color/red"
+                android:text="Top_toBottomOf=A\nStart_toStartOf=A"
+                app:layout_constraintStart_toStartOf="@id/anchor_a"
+                app:layout_constraintTop_toBottomOf="@id/anchor_a" />
+
+            <!-- Baseline -->
+            <TextView
+                android:id="@+id/kills_number"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="24"
+                android:textColor="@color/sand"
+                android:textSize="44sp"
+                android:textStyle="bold"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/below_a" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:text="kills (Baseline_toBaselineOf)"
+                android:textColor="@color/muted"
+                android:textSize="14sp"
+                app:layout_constraintBaseline_toBaselineOf="@id/kills_number"
+                app:layout_constraintStart_toEndOf="@id/kills_number" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- ============================================================ -->
+        <!-- 4. 0dp = match constraints                                    -->
+        <!-- ============================================================ -->
+        <TextView
+            style="@style/SectionTitle"
+            android:text="4. 0dp = match constraints" />
+
+        <TextView
+            style="@style/SectionNote"
+            android:text="Inside ConstraintLayout, DON'T use match_parent. Use 0dp: 'stretch to fill whatever my constraints allow'. Here the middle view fills the gap between Search and GO." />
+
+        <androidx.constraintlayout.widget.ConstraintLayout style="@style/Frame">
+
+            <TextView
+                android:id="@+id/search_label"
+                style="@style/Block"
+                android:backgroundTint="@color/muted"
+                android:text="Search"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/go_button"
+                style="@style/Block"
+                android:backgroundTint="@color/red"
+                android:text="GO"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                style="@style/Block"
+                android:layout_width="0dp"
+                android:layout_marginStart="6dp"
+                android:layout_marginEnd="6dp"
+                android:backgroundTint="@color/sand"
+                android:gravity="center_vertical|start"
+                android:text="width=0dp fills between"
+                app:layout_constraintEnd_toStartOf="@id/go_button"
+                app:layout_constraintStart_toEndOf="@id/search_label"
+                app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- ============================================================ -->
+        <!-- 5. Dimension ratio                                            -->
+        <!-- ============================================================ -->
+        <TextView
+            style="@style/SectionTitle"
+            android:text="5. Dimension ratio" />
+
+        <TextView
+            style="@style/SectionNote"
+            android:text="Width fills the screen (0dp), height=0dp + dimensionRatio=16:9 computes the height from the width. Perfect for images and video on any screen size." />
+
+        <androidx.constraintlayout.widget.ConstraintLayout style="@style/Frame">
+
+            <ImageView
+                android:id="@+id/ratio_image"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:contentDescription="@null"
+                android:scaleType="centerCrop"
+                android:src="@drawable/img_map"
+                app:layout_constraintDimensionRatio="16:9"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                style="@style/Badge"
+                android:layout_margin="8dp"
+                android:text="16:9"
+                app:layout_constraintEnd_toEndOf="@id/ratio_image"
+                app:layout_constraintTop_toTopOf="@id/ratio_image" />
+
+            <!-- A square: 1:1 -->
+            <ImageView
+                android:id="@+id/square_image"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_marginTop="8dp"
+                android:contentDescription="@null"
+                android:scaleType="centerCrop"
+                android:src="@drawable/img_map"
+                app:layout_constraintDimensionRatio="1:1"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/ratio_image"
+                app:layout_constraintWidth_percent="0.4" />
+
+            <TextView
+                style="@style/Badge"
+                android:layout_margin="8dp"
+                android:text="1:1, 40% wide"
+                app:layout_constraintStart_toStartOf="@id/square_image"
+                app:layout_constraintTop_toTopOf="@id/square_image" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- ============================================================ -->
+        <!-- 6. Chains                                                     -->
+        <!-- ============================================================ -->
+        <TextView
+            style="@style/SectionTitle"
+            android:text="6. Chains" />
+
+        <TextView
+            style="@style/SectionNote"
+            android:text="Views linked to each other in BOTH directions form a chain. The first one (the 'head') sets chainStyle for the whole chain. Replaces LinearLayout + weight." />
+
+        <TextView style="@style/SmallLabel" android:text="chainStyle=&quot;spread&quot; (default)" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout style="@style/Frame">
+
+            <TextView android:id="@+id/s1" style="@style/Block" android:backgroundTint="@color/red" android:text="A"
+                app:layout_constraintHorizontal_chainStyle="spread"
+                app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toStartOf="@id/s2" app:layout_constraintTop_toTopOf="parent" />
+            <TextView android:id="@+id/s2" style="@style/Block" android:text="B"
+                app:layout_constraintStart_toEndOf="@id/s1" app:layout_constraintEnd_toStartOf="@id/s3" app:layout_constraintTop_toTopOf="parent" />
+            <TextView android:id="@+id/s3" style="@style/Block" android:backgroundTint="@color/gold" android:text="C"
+                app:layout_constraintStart_toEndOf="@id/s2" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <TextView style="@style/SmallLabel" android:text="chainStyle=&quot;spread_inside&quot;" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout style="@style/Frame">
+
+            <TextView android:id="@+id/si1" style="@style/Block" android:backgroundTint="@color/red" android:text="A"
+                app:layout_constraintHorizontal_chainStyle="spread_inside"
+                app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toStartOf="@id/si2" app:layout_constraintTop_toTopOf="parent" />
+            <TextView android:id="@+id/si2" style="@style/Block" android:text="B"
+                app:layout_constraintStart_toEndOf="@id/si1" app:layout_constraintEnd_toStartOf="@id/si3" app:layout_constraintTop_toTopOf="parent" />
+            <TextView android:id="@+id/si3" style="@style/Block" android:backgroundTint="@color/gold" android:text="C"
+                app:layout_constraintStart_toEndOf="@id/si2" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <TextView style="@style/SmallLabel" android:text="chainStyle=&quot;packed&quot;" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout style="@style/Frame">
+
+            <TextView android:id="@+id/p1" style="@style/Block" android:backgroundTint="@color/red" android:text="A"
+                app:layout_constraintHorizontal_chainStyle="packed"
+                app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toStartOf="@id/p2" app:layout_constraintTop_toTopOf="parent" />
+            <TextView android:id="@+id/p2" style="@style/Block" android:text="B"
+                app:layout_constraintStart_toEndOf="@id/p1" app:layout_constraintEnd_toStartOf="@id/p3" app:layout_constraintTop_toTopOf="parent" />
+            <TextView android:id="@+id/p3" style="@style/Block" android:backgroundTint="@color/gold" android:text="C"
+                app:layout_constraintStart_toEndOf="@id/p2" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <TextView style="@style/SmallLabel" android:text="weighted: width=0dp + horizontal_weight 1 : 2 : 1" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout style="@style/Frame">
+
+            <TextView android:id="@+id/w1" style="@style/Block" android:layout_width="0dp" android:backgroundTint="@color/red" android:text="1"
+                app:layout_constraintHorizontal_weight="1"
+                app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toStartOf="@id/w2" app:layout_constraintTop_toTopOf="parent" />
+            <TextView android:id="@+id/w2" style="@style/Block" android:layout_width="0dp" android:text="2"
+                app:layout_constraintHorizontal_weight="2"
+                app:layout_constraintStart_toEndOf="@id/w1" app:layout_constraintEnd_toStartOf="@id/w3" app:layout_constraintTop_toTopOf="parent" />
+            <TextView android:id="@+id/w3" style="@style/Block" android:layout_width="0dp" android:backgroundTint="@color/gold" android:text="1"
+                app:layout_constraintHorizontal_weight="1"
+                app:layout_constraintStart_toEndOf="@id/w2" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- ============================================================ -->
+        <!-- 7. Guideline                                                  -->
+        <!-- ============================================================ -->
+        <TextView
+            style="@style/SectionTitle"
+            android:text="7. Guideline" />
+
+        <TextView
+            style="@style/SectionNote"
+            android:text="An invisible line at a fixed position (dp or %). Views constrain to it like to any other view. Here: a line at 30% of the width (drawn in red so you can see it)." />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            style="@style/Frame"
+            android:layout_height="120dp">
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guide_30"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.3" />
+
+            <!-- Only to SEE the guideline: a 1dp line on top of it -->
+            <View
+                android:layout_width="1dp"
+                android:layout_height="0dp"
+                android:background="@color/red"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="@id/guide_30"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                style="@style/Block"
+                android:layout_width="0dp"
+                android:layout_marginEnd="8dp"
+                android:backgroundTint="@color/gold"
+                android:text="0 – 30%"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/guide_30"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                style="@style/Block"
+                android:layout_width="0dp"
+                android:layout_marginStart="8dp"
+                android:text="30% – 100%"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/guide_30"
+                app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- ============================================================ -->
+        <!-- 8. Barrier                                                    -->
+        <!-- ============================================================ -->
+        <TextView
+            style="@style/SectionTitle"
+            android:text="8. Barrier" />
+
+        <TextView
+            style="@style/SectionNote"
+            android:text="A line that sits at the edge of the WIDEST of several views. The values start after the longest label, whatever the text (or the language) is." />
+
+        <androidx.constraintlayout.widget.ConstraintLayout style="@style/Frame">
+
+            <TextView android:id="@+id/label_name" style="@style/FormLabel" android:text="Name"
+                app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+            <TextView android:id="@+id/label_rank" style="@style/FormLabel" android:text="Rank"
+                app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/label_name" />
+            <TextView android:id="@+id/label_agent" style="@style/FormLabel" android:text="Favourite agent"
+                app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/label_rank" />
+
+            <!-- Sits at the END edge of whichever label is widest -->
+            <androidx.constraintlayout.widget.Barrier
+                android:id="@+id/label_barrier"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:barrierDirection="end"
+                app:constraint_referenced_ids="label_name,label_rank,label_agent" />
+
+            <TextView style="@style/FormValue" android:text="Paras"
+                app:layout_constraintBaseline_toBaselineOf="@id/label_name" app:layout_constraintStart_toEndOf="@id/label_barrier" />
+            <TextView style="@style/FormValue" android:text="Immortal 2"
+                app:layout_constraintBaseline_toBaselineOf="@id/label_rank" app:layout_constraintStart_toEndOf="@id/label_barrier" />
+            <TextView style="@style/FormValue" android:text="Jett"
+                app:layout_constraintBaseline_toBaselineOf="@id/label_agent" app:layout_constraintStart_toEndOf="@id/label_barrier" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- ============================================================ -->
+        <!-- 9. A real card, completely flat                               -->
+        <!-- ============================================================ -->
+        <TextView
+            style="@style/SectionTitle"
+            android:text="9. A real card, flat" />
+
+        <TextView
+            style="@style/SectionNote"
+            android:text="One ConstraintLayout, no nesting: banner with a ratio, an avatar centred ON the banner's bottom edge, name, button, and a weighted chain of stats." />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_frame"
+            android:paddingBottom="12dp">
+
+            <ImageView
+                android:id="@+id/card_banner"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:contentDescription="@null"
+                android:scaleType="centerCrop"
+                android:src="@drawable/img_map"
+                app:layout_constraintDimensionRatio="3:1"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <!-- Top AND Bottom both tied to the banner's BOTTOM edge -> centred on that edge, half over the banner -->
+            <ImageView
+                android:id="@+id/card_avatar"
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:layout_marginStart="16dp"
+                android:background="@drawable/bg_circle"
+                android:contentDescription="@string/cd_avatar"
+                android:padding="3dp"
+                android:scaleType="centerCrop"
+                android:src="@drawable/img_map"
+                app:layout_constraintBottom_toBottomOf="@id/card_banner"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/card_banner" />
+
+            <TextView
+                android:id="@+id/card_follow"
+                style="@style/Badge"
+                android:layout_marginTop="10dp"
+                android:layout_marginEnd="16dp"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp"
+                android:text="Follow"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/card_banner" />
+
+            <TextView
+                android:id="@+id/card_name"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_marginEnd="12dp"
+                android:layout_marginTop="6dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="Paras"
+                android:textColor="@color/sand"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toStartOf="@id/card_follow"
+                app:layout_constraintStart_toEndOf="@id/card_avatar"
+                app:layout_constraintTop_toBottomOf="@id/card_banner" />
+
+            <TextView
+                android:id="@+id/card_subtitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="Duelist · Immortal 2"
+                android:textColor="@color/muted"
+                android:textSize="13sp"
+                app:layout_constraintEnd_toEndOf="@id/card_name"
+                app:layout_constraintStart_toStartOf="@id/card_name"
+                app:layout_constraintTop_toBottomOf="@id/card_name" />
+
+            <!-- Stats: a weighted chain of three equal columns under the avatar -->
+            <TextView
+                android:id="@+id/stat_kd"
+                style="@style/Stat"
+                android:layout_marginStart="12dp"
+                android:text="2.00\nK/D"
+                app:layout_constraintEnd_toStartOf="@id/stat_win"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/card_avatar" />
+
+            <TextView
+                android:id="@+id/stat_win"
+                style="@style/Stat"
+                android:layout_marginStart="8dp"
+                android:layout_marginEnd="8dp"
+                android:text="61%\nWin rate"
+                app:layout_constraintEnd_toStartOf="@id/stat_hs"
+                app:layout_constraintStart_toEndOf="@id/stat_kd"
+                app:layout_constraintTop_toTopOf="@id/stat_kd" />
+
+            <TextView
+                android:id="@+id/stat_hs"
+                style="@style/Stat"
+                android:layout_marginEnd="12dp"
+                android:text="28%\nHeadshot"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/stat_win"
+                app:layout_constraintTop_toTopOf="@id/stat_kd" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- ============================================================ -->
+        <!-- 10. Playground: ConstraintSet from Kotlin                     -->
+        <!-- ============================================================ -->
+        <TextView
+            style="@style/SectionTitle"
+            android:text="10. Playground" />
+
+        <TextView
+            style="@style/SectionNote"
+            android:text="A ConstraintSet is a copy of all the constraints that you can edit in Kotlin and apply in one go, with an animation. Group hides several views at once." />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/playground"
+            android:layout_width="match_parent"
+            android:layout_height="160dp"
+            android:background="@drawable/bg_box"
+            android:padding="6dp">
+
+            <TextView android:id="@+id/chain_a" style="@style/Block" android:backgroundTint="@color/red" android:text="A"
+                app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toStartOf="@id/chain_b"
+                app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent" />
+            <TextView android:id="@+id/chain_b" style="@style/Block" android:text="B"
+                app:layout_constraintStart_toEndOf="@id/chain_a" app:layout_constraintEnd_toStartOf="@id/chain_c"
+                app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent" />
+            <TextView android:id="@+id/chain_c" style="@style/Block" android:backgroundTint="@color/gold" android:text="C"
+                app:layout_constraintStart_toEndOf="@id/chain_b" app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent" />
+
+            <!-- Group: not drawn. Setting ITS visibility sets the visibility of every referenced view. -->
+            <androidx.constraintlayout.widget.Group
+                android:id="@+id/group_bc"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:constraint_referenced_ids="chain_b,chain_c" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <TextView
+            android:id="@+id/playground_info"
+            style="@style/InfoLabel" />
+
+        <TextView
+            style="@style/SmallLabel"
+            android:text="horizontal bias of the chain (works when packed)" />
+
+        <SeekBar
+            android:id="@+id/bias_seek"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:max="100"
+            android:progress="50"
+            android:progressTint="@color/gold"
+            android:thumbTint="@color/gold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp">
+
+            <Button android:id="@+id/chain_style_button" style="@style/ActionButton" android:text="Chain style" />
+            <Button android:id="@+id/group_button" style="@style/ActionButton" android:text="Hide B + C" />
+            <Button android:id="@+id/vertical_button" style="@style/ActionButton" android:text="Stack" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>
