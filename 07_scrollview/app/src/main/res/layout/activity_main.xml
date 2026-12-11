@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Every scrolling lesson on one screen.
+    Read it top to bottom alongside the README: each section is numbered the same way.
+
+    The ROOT is a NestedScrollView, not a ScrollView, because this page has smaller scrolling
+    boxes INSIDE it (sections 2, 4, 5). Only NestedScrollView knows how to share a scroll
+    gesture with a scrolling parent. On a normal screen with no inner scrolling, a plain
+    <ScrollView> works exactly the same.
+-->
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/page_scroll"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ink">
+
+    <!-- The ONE direct child. Its height is wrap_content, so it can be taller than the screen. -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ScrollView"
+            android:textColor="@color/sand"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+
+        <TextView
+            style="@style/SectionNote"
+            android:text="When content is bigger than the screen, put it in a scroll container. This whole page is one." />
+
+        <!-- ============================================================ -->
+        <!-- 1. Without scrolling                                          -->
+        <!-- ============================================================ -->
+        <TextView
+            style="@style/SectionTitle"
+            android:text="1. Without scrolling" />
+
+        <TextView
+            style="@style/SectionNote"
+            android:text="A 120dp box holding 6 rows that need ~250dp. There's no scroll container, so rows 4-6 are simply cut off and can never be reached." />
+
+        <LinearLayout
+            android:id="@+id/clipped_list"
+            style="@style/ScrollBox"
+            android:layout_height="120dp"
+            android:orientation="vertical" />
+
+        <!-- ============================================================ -->
+        <!-- 2. Vertical scroll                                            -->
+        <!-- ============================================================ -->
+        <TextView
+            style="@style/SectionTitle"
+            android:text="2. Vertical scroll" />
+
+        <TextView
+            style="@style/SectionNote"
+            android:text="The same kind of rows (20 of them) inside a 200dp scroll container. Drag inside the box: it scrolls first, then hands the rest of the gesture to the page." />
+
+        <androidx.core.widget.NestedScrollView
+            style="@style/ScrollBox"
+            android:layout_height="200dp"
+            android:scrollbarStyle="outsideOverlay"
+            android:scrollbars="vertical">
+
+            <!-- One child. The rows are added from MainActivity.kt to keep this file short. -->
+            <LinearLayout
+                android:id="@+id/vertical_list"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </androidx.core.widget.NestedScrollView>
+
+        <!-- ============================================================ -->
+        <!-- 3. HorizontalScrollView                                       -->
+        <!-- ============================================================ -->
+        <TextView
+            style="@style/SectionTitle"
+            android:text="3. HorizontalScrollView" />
+
+        <TextView
+            style="@style/SectionNote"
+            android:text="Scrolls sideways. Great for a strip of filters or tags. The child is a HORIZONTAL LinearLayout with width wrap_content, so it can be wider than the screen." />
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView style="@style/Chip" android:text="All agents" android:textColor="@color/gold" />
+                <TextView style="@style/Chip" android:text="Duelists" />
+                <TextView style="@style/Chip" android:text="Initiators" />
+                <TextView style="@style/Chip" android:text="Controllers" />
+                <TextView style="@style/Chip" android:text="Sentinels" />
+                <TextView style="@style/Chip" android:text="Favourites" />
+                <TextView style="@style/Chip" android:text="Recently played" />
+                <TextView style="@style/Chip" android:text="Unlocked" />
+            </LinearLayout>
+        </HorizontalScrollView>
+
+        <!-- ============================================================ -->
+        <!-- 4. fillViewport                                               -->
+        <!-- ============================================================ -->
+        <TextView
+            style="@style/SectionTitle"
+            android:text="4. fillViewport" />
+
+        <TextView
+            style="@style/SectionNote"
+            android:text="Short content in a 200dp scroll container. The child wants to push its button to the bottom with a weight spacer. Without fillViewport the child is only as tall as its content, so there's no space to push into." />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView style="@style/SmallLabel" android:text="fillViewport=false" />
+
+                <androidx.core.widget.NestedScrollView
+                    style="@style/ScrollBox"
+                    android:layout_height="200dp">
+
+                    <!-- wrap_content: a ScrollView's child is ALWAYS measured as tall as its content,
+                         whatever you write here. Only fillViewport can make it taller. -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView style="@style/Block" android:layout_width="match_parent" android:text="Short form" />
+
+                        <View android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+
+                        <TextView style="@style/Block" android:layout_width="match_parent" android:backgroundTint="@color/red" android:text="Submit" />
+                    </LinearLayout>
+                </androidx.core.widget.NestedScrollView>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView style="@style/SmallLabel" android:text="fillViewport=true" />
+
+                <androidx.core.widget.NestedScrollView
+                    style="@style/ScrollBox"
+                    android:layout_height="200dp"
+                    android:fillViewport="true">
+
+                    <!-- wrap_content: a ScrollView's child is ALWAYS measured as tall as its content,
+                         whatever you write here. Only fillViewport can make it taller. -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView style="@style/Block" android:layout_width="match_parent" android:text="Short form" />
+
+                        <View android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+
+                        <TextView style="@style/Block" android:layout_width="match_parent" android:backgroundTint="@color/red" android:text="Submit" />
+                    </LinearLayout>
+                </androidx.core.widget.NestedScrollView>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- ============================================================ -->
+        <!-- 5. Playground: scrolling from Kotlin                          -->
+        <!-- ============================================================ -->
+        <TextView
+            style="@style/SectionTitle"
+            android:text="5. Playground" />
+
+        <TextView
+            style="@style/SectionNote"
+            android:text="Scroll from code and listen to scrolling. The 'Top' badge appears once you've scrolled down a bit, like the back-to-top button in many apps." />
+
+        <!-- FrameLayout so the "Top" badge can float over the scroll box (see 03_framelayout) -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="260dp">
+
+            <androidx.core.widget.NestedScrollView
+                android:id="@+id/playground_scroll"
+                style="@style/ScrollBox"
+                android:layout_height="match_parent">
+
+                <LinearLayout
+                    android:id="@+id/playground_list"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </androidx.core.widget.NestedScrollView>
+
+            <TextView
+                android:id="@+id/back_to_top"
+                style="@style/Badge"
+                android:layout_gravity="bottom|end"
+                android:layout_margin="12dp"
+                android:contentDescription="@string/cd_back_to_top"
+                android:paddingStart="14dp"
+                android:paddingTop="8dp"
+                android:paddingEnd="14dp"
+                android:paddingBottom="8dp"
+                android:text="↑ Top"
+                android:textSize="14sp"
+                android:visibility="gone" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/playground_info"
+            style="@style/InfoLabel" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp">
+
+            <Button android:id="@+id/to_bottom_button" style="@style/ActionButton" android:text="To bottom" />
+            <Button android:id="@+id/to_row_button" style="@style/ActionButton" android:text="To row 15" />
+            <Button android:id="@+id/jump_button" style="@style/ActionButton" android:text="Jump (no anim)" />
+        </LinearLayout>
+
+        <TextView
+            style="@style/SectionNote"
+            android:layout_marginTop="24dp"
+            android:gravity="center"
+            android:text="End of the page. Everything above was reached by scrolling the root NestedScrollView." />
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>
