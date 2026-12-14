@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cd_header">Map banner</string>
+    <string name="cd_fab_add">Add</string>
+    <string name="cd_fab_star">Favourite</string>
+</resources>

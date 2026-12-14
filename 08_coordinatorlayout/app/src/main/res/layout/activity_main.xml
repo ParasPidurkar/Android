@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    This whole screen IS the lesson: one CoordinatorLayout with 5 children that react to each other.
+
+    CoordinatorLayout                         (a FrameLayout whose children can talk to each other)
+    ├── AppBarLayout                          1. the header: listens to the content's scrolling
+    │   └── CollapsingToolbarLayout              shrinks from 240dp to a normal toolbar
+    │       ├── ImageView      (parallax)        moves slower than the scroll
+    │       └── MaterialToolbar (pin)            stays at the top
+    ├── NestedScrollView                      2. the content: reports its scrolling (layout_behavior)
+    ├── FloatingActionButton  (anchored)      3. sits on the header's bottom edge, hides when collapsed
+    ├── FloatingActionButton  (bottom|end)    4. moves up when a Snackbar appears
+    └── LinearLayout          (bottom sheet)  5. a panel you drag up (BottomSheetBehavior)
+
+    Read it alongside the README: the cards in the content are numbered the same way.
+-->
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/coordinator"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ink">
+
+    <!-- ============================================================ -->
+    <!-- 1. Header: AppBarLayout + CollapsingToolbarLayout             -->
+    <!-- ============================================================ -->
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/app_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/ink">
+
+        <!--
+            layout_scrollFlags says HOW this child reacts when the content scrolls.
+            scroll              = move off-screen together with the content
+            exitUntilCollapsed  = ... but stop at the minimum height (the toolbar) instead of leaving
+            MainActivity.kt can switch to other flag combinations (card 3).
+        -->
+        <com.google.android.material.appbar.CollapsingToolbarLayout
+            android:id="@+id/collapsing_toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="240dp"
+            app:collapsedTitleTextColor="@color/sand"
+            app:contentScrim="@color/surface"
+            app:expandedTitleMarginBottom="20dp"
+            app:expandedTitleMarginStart="16dp"
+            app:expandedTitleTextColor="@color/sand"
+            app:layout_scrollFlags="scroll|exitUntilCollapsed"
+            app:title="Coordinator">
+
+            <!-- parallax: scrolls at a slower speed than the content, for a depth effect -->
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@string/cd_header"
+                android:scaleType="centerCrop"
+                android:src="@drawable/img_map"
+                app:layout_collapseMode="parallax"
+                app:layout_collapseParallaxMultiplier="0.6" />
+
+            <!-- Dark gradient so the white title stays readable over the image (see 03_framelayout) -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_scrim" />
+
+            <!-- pin: stays fixed at the top while everything around it collapses -->
+            <com.google.android.material.appbar.MaterialToolbar
+                android:id="@+id/toolbar"
+                android:layout_width="match_parent"
+                android:layout_height="?attr/actionBarSize"
+                app:layout_collapseMode="pin"
+                app:subtitleTextColor="@color/muted" />
+        </com.google.android.material.appbar.CollapsingToolbarLayout>
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <!-- ============================================================ -->
+    <!-- 2. Content: NestedScrollView with the scrolling behavior      -->
+    <!-- ============================================================ -->
+    <!--
+        app:layout_behavior="@string/appbar_scrolling_view_behavior" does two things:
+          - places this view directly BELOW the AppBarLayout, and keeps it there as the header shrinks
+          - forwards this view's scrolling to the AppBarLayout so it can collapse
+        It must be a NestedScrollView (or RecyclerView): a plain ScrollView doesn't report its
+        scrolling, so the header would never move.
+    -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/content_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="120dp">
+
+            <TextView
+                android:id="@+id/scroll_hint"
+                style="@style/InfoLabel"
+                android:layout_marginTop="12dp"
+                android:text="↑ Scroll up and watch the header" />
+
+            <!-- Card 1 -->
+            <LinearLayout style="@style/Card">
+
+                <TextView style="@style/CardTitle" android:text="1. What is CoordinatorLayout?" />
+
+                <TextView
+                    style="@style/CardBody"
+                    android:text="A FrameLayout whose children can react to each other. On its own it stacks children like a FrameLayout (layout_gravity works). What it adds is Behaviors: rules attached to a child that say 'when THAT view moves or scrolls, do THIS'." />
+
+                <TextView
+                    style="@style/CardBody"
+                    android:text="This whole screen is one CoordinatorLayout with 5 children: header, this scrolling content, two floating buttons, and a hidden bottom sheet." />
+            </LinearLayout>
+
+            <!-- Card 2 -->
+            <LinearLayout style="@style/Card">
+
+                <TextView style="@style/CardTitle" android:text="2. The collapsing header" />
+
+                <TextView
+                    style="@style/CardBody"
+                    android:text="When you scroll this content, the NestedScrollView reports each movement. CoordinatorLayout passes it to the AppBarLayout, which shrinks the CollapsingToolbarLayout from 240dp down to the toolbar's height." />
+
+                <TextView
+                    style="@style/CardBody"
+                    android:text="Inside the header, layout_collapseMode decides how each child moves: the image uses parallax (slower than the scroll), the toolbar uses pin (stays put). As it collapses, contentScrim fades in a solid colour and the big title shrinks into the toolbar." />
+
+                <TextView
+                    style="@style/CodeLine"
+                    android:text="app:layout_behavior=&quot;@string/appbar_scrolling_view_behavior&quot;" />
+
+                <TextView
+                    style="@style/CardBody"
+                    android:text="The toolbar's subtitle shows how collapsed the header is, from an OnOffsetChangedListener in MainActivity.kt." />
+            </LinearLayout>
+
+            <!-- Card 3 -->
+            <LinearLayout style="@style/Card">
+
+                <TextView style="@style/CardTitle" android:text="3. Scroll flags" />
+
+                <TextView
+                    style="@style/CardBody"
+                    android:text="layout_scrollFlags on the CollapsingToolbarLayout picks the effect. Tap the button, then scroll down and up slowly to feel the difference." />
+
+                <TextView
+                    android:id="@+id/flags_info"
+                    style="@style/CodeLine" />
+
+                <TextView
+                    android:id="@+id/flags_explain"
+                    style="@style/CardBody" />
+
+                <Button
+                    android:id="@+id/flags_button"
+                    style="@style/ActionButton"
+                    android:layout_width="match_parent"
+                    android:layout_weight="0"
+                    android:layout_marginTop="8dp"
+                    android:text="Next scroll flags" />
+            </LinearLayout>
+
+            <!-- Card 4 -->
+            <LinearLayout style="@style/Card">
+
+                <TextView style="@style/CardTitle" android:text="4. Anchored FAB" />
+
+                <TextView
+                    style="@style/CardBody"
+                    android:text="The small star button sits ON the header's bottom edge. It's a direct child of the CoordinatorLayout, attached to the header with layout_anchor. It follows the header, and hides itself when the header collapses (FloatingActionButton's own Behavior)." />
+
+                <TextView
+                    style="@style/CodeLine"
+                    android:text="app:layout_anchor=&quot;@id/app_bar&quot;\napp:layout_anchorGravity=&quot;bottom|end&quot;" />
+            </LinearLayout>
+
+            <!-- Card 5 -->
+            <LinearLayout style="@style/Card">
+
+                <TextView style="@style/CardTitle" android:text="5. Snackbar pushes the FAB" />
+
+                <TextView
+                    style="@style/CardBody"
+                    android:text="A Snackbar is a short message that slides up from the bottom. When it's shown on a CoordinatorLayout, the bottom-right FAB moves up out of its way, and back down when it leaves. Nobody wrote code for that: it's the FAB's default Behavior." />
+
+                <TextView
+                    style="@style/CodeLine"
+                    android:text="Snackbar.make(coordinator, &quot;Saved&quot;, LENGTH_SHORT).show()" />
+
+                <Button
+                    android:id="@+id/snackbar_button"
+                    style="@style/ActionButton"
+                    android:layout_width="match_parent"
+                    android:layout_weight="0"
+                    android:layout_marginTop="8dp"
+                    android:text="Show Snackbar" />
+            </LinearLayout>
+
+            <!-- Card 6 -->
+            <LinearLayout style="@style/Card">
+
+                <TextView style="@style/CardTitle" android:text="6. Bottom sheet" />
+
+                <TextView
+                    style="@style/CardBody"
+                    android:text="A panel attached to the bottom of the screen. Give any child BottomSheetBehavior and it can be dragged between hidden, collapsed (peek) and expanded. Drag its handle, or use the buttons." />
+
+                <TextView
+                    style="@style/CodeLine"
+                    android:text="app:layout_behavior=&quot;com.google.android.material\n  .bottomsheet.BottomSheetBehavior&quot;" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp">
+
+                    <Button android:id="@+id/sheet_peek_button" style="@style/ActionButton" android:text="Peek" />
+                    <Button android:id="@+id/sheet_expand_button" style="@style/ActionButton" android:text="Expand" />
+                    <Button android:id="@+id/sheet_hide_button" style="@style/ActionButton" android:text="Hide" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Card 7 -->
+            <LinearLayout style="@style/Card">
+
+                <TextView style="@style/CardTitle" android:text="7. Behaviors" />
+
+                <TextView
+                    style="@style/CardBody"
+                    android:text="Everything on this screen is a Behavior attached to a direct child of the CoordinatorLayout:" />
+
+                <TextView
+                    style="@style/CodeLine"
+                    android:text="AppBarLayout        -> AppBarLayout.Behavior\nNestedScrollView    -> ScrollingViewBehavior\nFloatingActionButton -> FloatingActionButton.Behavior\nbottom sheet        -> BottomSheetBehavior" />
+
+                <TextView
+                    style="@style/CardBody"
+                    android:text="Some views bring a default Behavior (AppBarLayout, FAB). Others get one from app:layout_behavior. You can write your own by extending CoordinatorLayout.Behavior." />
+
+                <TextView
+                    style="@style/CardBody"
+                    android:text="Behaviors only work on DIRECT children of the CoordinatorLayout. Wrap the FAB in another layout and it stops moving for the Snackbar." />
+            </LinearLayout>
+
+            <TextView
+                style="@style/InfoLabel"
+                android:layout_marginTop="20dp"
+                android:text="End. Scroll back up to expand the header." />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- ============================================================ -->
+    <!-- 3. Anchored FAB                                               -->
+    <!-- ============================================================ -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fab_star"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="16dp"
+        android:contentDescription="@string/cd_fab_star"
+        android:src="@drawable/ic_star"
+        app:backgroundTint="@color/gold"
+        app:fabSize="mini"
+        app:layout_anchor="@id/app_bar"
+        app:layout_anchorGravity="bottom|end"
+        app:tint="@color/ink" />
+
+    <!-- ============================================================ -->
+    <!-- 4. Bottom-right FAB                                           -->
+    <!-- ============================================================ -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fab_add"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="16dp"
+        android:contentDescription="@string/cd_fab_add"
+        android:src="@drawable/ic_add"
+        app:backgroundTint="@color/red"
+        app:tint="@color/sand" />
+
+    <!-- ============================================================ -->
+    <!-- 5. Bottom sheet                                               -->
+    <!-- ============================================================ -->
+    <!--
+        Last child = drawn on top of everything else.
+        behavior_peekHeight = how much shows when "collapsed"
+        behavior_hideable   = can be swiped fully away
+        It starts hidden (set in MainActivity.kt).
+    -->
+    <LinearLayout
+        android:id="@+id/bottom_sheet"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_sheet"
+        android:elevation="16dp"
+        android:orientation="vertical"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="24dp"
+        app:behavior_hideable="true"
+        app:behavior_peekHeight="84dp"
+        app:layout_behavior="com.google.android.material.bottomsheet.BottomSheetBehavior">
+
+        <!-- drag handle -->
+        <View
+            android:layout_width="36dp"
+            android:layout_height="4dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_handle" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:text="Match summary"
+            android:textColor="@color/sand"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/sheet_state"
+            style="@style/InfoLabel"
+            android:layout_marginTop="4dp" />
+
+        <TextView
+            style="@style/CardBody"
+            android:layout_marginTop="16dp"
+            android:text="Ascent · Victory 13–9\nK/D 24 / 12 · ACS 287 · Headshot 28%\n\nThis is the expanded part. In 'peek' (collapsed) only the title and state line above are visible. Drag down to collapse or hide." />
+    </LinearLayout>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Material Components (AppBarLayout, FAB, Snackbar ...) need a Material theme.
+        With the old @android:style/Theme.Material they crash when the layout is inflated.
+        NoActionBar: we draw our own toolbar inside the CoordinatorLayout.
+    -->
+    <style name="Theme.Valo" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/red</item>
+        <item name="colorOnPrimary">@color/sand</item>
+        <item name="colorSecondary">@color/teal</item>
+        <item name="colorSecondaryContainer">@color/red</item>
+        <item name="colorOnSecondaryContainer">@color/sand</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="android:colorBackground">@color/ink</item>
+        <item name="android:statusBarColor">@color/ink</item>
+    </style>
+</resources>

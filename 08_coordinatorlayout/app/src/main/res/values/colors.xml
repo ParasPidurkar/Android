@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Same colours as the Compose theme, so both versions of the app look alike -->
+<resources>
+    <color name="red">#FFFF4655</color>
+    <color name="teal">#FF4CD6B0</color>
+    <color name="gold">#FFF5C451</color>
+    <color name="sand">#FFECE8E1</color>
+    <color name="ink">#FF0F1923</color>
+    <color name="surface">#FF1F2933</color>
+    <color name="stat">#FF2B3A47</color>
+    <color name="muted">#FFB0B8C1</color>
+</resources>
